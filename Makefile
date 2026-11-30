@@ -2,9 +2,9 @@
 # from a specific upstream commit.
 #
 # Usage:
-#   make build         # Clone upstream, build Docker image
+#   make build         # Clone upstream, build Docker image for the host
 #   make push          # Push image to GHCR
-#   make all           # Build and push
+#   make all           # Build and push a multi-arch image ($(PLATFORM))
 #   make clean         # Remove cloned upstream source
 #
 # Override defaults:
@@ -22,7 +22,7 @@ IMAGE            ?= $(IMAGE_REPO):$(IMAGE_TAG)
 PLATFORM         ?= linux/amd64,linux/arm64
 
 .PHONY: all
-all: build push
+all: push-multiarch
 
 .PHONY: clone
 clone:
