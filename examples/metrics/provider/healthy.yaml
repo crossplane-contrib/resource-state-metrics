@@ -36,7 +36,7 @@ spec:
                   - name: "package"
                     value: "o.spec.package"
                   - name: "revision"
-                    value: "o.status.currentRevision != null ? o.status.currentRevision : 'unknown'"
+                    value: "has(o.status) && has(o.status.currentRevision) ? o.status.currentRevision : 'unknown'"
                 value: "has(o.status) && has(o.status.conditions) && o.status.conditions.exists(c, c.type == 'Healthy' && c.status == 'True') ? 1 : 0"
           - name: "provider_installed"
             help: "Installed status of Crossplane providers (1=installed, 0=not installed)"
