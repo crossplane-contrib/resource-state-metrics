@@ -50,13 +50,13 @@ spec:
               - labels:
                   # Parent XR name from Crossplane label
                   - name: "composite"
-                    value: "o.metadata.labels['crossplane.io/composite'] != null ? o.metadata.labels['crossplane.io/composite'] : 'unknown'"
+                    value: "has(o.metadata.labels) && 'crossplane.io/composite' in o.metadata.labels ? o.metadata.labels['crossplane.io/composite'] : 'unknown'"
                   # Composition resource name from Crossplane annotation
                   - name: "composition_resource"
-                    value: "o.metadata.annotations['crossplane.io/composition-resource-name'] != null ? o.metadata.annotations['crossplane.io/composition-resource-name'] : 'unknown'"
+                    value: "has(o.metadata.annotations) && 'crossplane.io/composition-resource-name' in o.metadata.annotations ? o.metadata.annotations['crossplane.io/composition-resource-name'] : 'unknown'"
                   # External cloud resource name from Crossplane annotation
                   - name: "external_name"
-                    value: "o.metadata.annotations['crossplane.io/external-name'] != null ? o.metadata.annotations['crossplane.io/external-name'] : 'unknown'"
+                    value: "has(o.metadata.annotations) && 'crossplane.io/external-name' in o.metadata.annotations ? o.metadata.annotations['crossplane.io/external-name'] : 'unknown'"
                   - name: "region"
-                    value: "o.spec.forProvider.region != null ? o.spec.forProvider.region : 'unknown'"
+                    value: "has(o.spec.forProvider) && has(o.spec.forProvider.region) ? o.spec.forProvider.region : 'unknown'"
                 value: "1"

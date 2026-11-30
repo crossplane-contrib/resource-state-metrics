@@ -33,7 +33,7 @@ spec:
             metrics:
               - labels:
                   - name: "region"
-                    value: "o.spec.parameters.region != null ? o.spec.parameters.region : 'unknown'"
+                    value: "has(o.spec.parameters) && has(o.spec.parameters.region) ? o.spec.parameters.region : 'unknown'"
                   - name: "sync_reason"
                     # Extract the reason from the Synced condition
                     value: |

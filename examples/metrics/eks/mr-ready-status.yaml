@@ -38,7 +38,7 @@ spec:
             metrics:
               - labels:
                   - name: "region"
-                    value: "o.spec.forProvider.region != null ? o.spec.forProvider.region : 'unknown'"
+                    value: "has(o.spec.forProvider) && has(o.spec.forProvider.region) ? o.spec.forProvider.region : 'unknown'"
                   - name: "sync_reason"
                     value: |
                       has(o.status) && has(o.status.conditions) && o.status.conditions.exists(c, c.type == 'Synced') ?
@@ -49,5 +49,5 @@ spec:
             metrics:
               - labels:
                   - name: "region"
-                    value: "o.spec.forProvider.region != null ? o.spec.forProvider.region : 'unknown'"
+                    value: "has(o.spec.forProvider) && has(o.spec.forProvider.region) ? o.spec.forProvider.region : 'unknown'"
                 value: "has(o.status) && has(o.status.conditions) && o.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True') ? 1 : 0"

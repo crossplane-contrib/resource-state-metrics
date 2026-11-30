@@ -33,5 +33,5 @@ spec:
             metrics:
               - labels:
                   - name: "region"
-                    value: "o.spec.parameters.region != null ? o.spec.parameters.region : 'unknown'"
+                    value: "has(o.spec.parameters) && has(o.spec.parameters.region) ? o.spec.parameters.region : 'unknown'"
                 value: "has(o.status) && has(o.status.conditions) && o.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True') ? 1 : 0"

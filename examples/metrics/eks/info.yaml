@@ -33,11 +33,11 @@ spec:
             metrics:
               - labels:
                   - name: "region"
-                    value: "o.spec.parameters.region != null ? o.spec.parameters.region : 'unknown'"
+                    value: "has(o.spec.parameters) && has(o.spec.parameters.region) ? o.spec.parameters.region : 'unknown'"
                   - name: "id"
-                    value: "o.spec.parameters.id != null ? o.spec.parameters.id : 'unknown'"
+                    value: "has(o.spec.parameters) && has(o.spec.parameters.id) ? o.spec.parameters.id : 'unknown'"
                   - name: "node_count"
                     value: "string(o.spec.parameters.nodes.count)"
                   - name: "instance_type"
-                    value: "o.spec.parameters.nodes.instanceType != null ? o.spec.parameters.nodes.instanceType : 'unknown'"
+                    value: "has(o.spec.parameters) && has(o.spec.parameters.nodes) && has(o.spec.parameters.nodes.instanceType) ? o.spec.parameters.nodes.instanceType : 'unknown'"
                 value: "1"
